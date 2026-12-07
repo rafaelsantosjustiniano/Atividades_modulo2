@@ -9,7 +9,7 @@ const entrada = readline.createInterface({
 
 entrada.question('Digite seu ano de nascimento:' , function(anoNascimento) {
 
-    const anoAtual = 2026;
+    const anoAtual = new Date().getFullYear();
 
     const idade = anoAtual - Number(anoNascimento);
 

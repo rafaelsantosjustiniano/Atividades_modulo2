@@ -5,7 +5,6 @@ const input = readline.createInterface({
   output: process.stdout,
 });
 
-// Asks and repeats until the person types something (no empty answers)
 function ask(text, callback) {
   input.question(text, function (answer) {
     if (answer.trim() === "") {
@@ -17,7 +16,6 @@ function ask(text, callback) {
   });
 }
 
-// Asks and repeats until the person types a valid number
 function askNumber(text, callback) {
   ask(text, function (answer) {
     const number = Number(answer);
@@ -27,6 +25,17 @@ function askNumber(text, callback) {
       askNumber(text, callback);
     } else {
       callback(number);
+    }
+  });
+}
+
+function askHobbies(hobbies, callback) {
+  ask('Digite um hobby ou "fim" para terminar: ', function (hobby) {
+    if (hobby.toLowerCase() === "fim") {
+      callback();
+    } else {
+      hobbies.push(hobby);
+      askHobbies(hobbies, callback);
     }
   });
 }
@@ -63,41 +72,31 @@ ask("Digite seu nome: ", function (name) {
 
         const hobbies = [];
 
-        ask("Digite o seu primeiro hobby: ", function (hobby1) {
-          hobbies.push(hobby1);
+        askHobbies(hobbies, function () {
+          console.log("\nSeus hobbies:");
 
-          ask("Digite o seu segundo hobby: ", function (hobby2) {
-            hobbies.push(hobby2);
+          hobbies.forEach(function (hobby) {
+            console.log(`- ${hobby}`);
+          });
 
-            ask("Digite o seu terceiro hobby: ", function (hobby3) {
-              hobbies.push(hobby3);
+          console.log(`Seu nome possui ${name.length} caracteres.`);
 
-              console.log("\nSeus hobbies:");
+          ask("Digite um hobby para pesquisar: ", function (search) {
+            let found = false;
 
-              hobbies.forEach(function (hobby) {
-                console.log(`- ${hobby}`);
-              });
+            for (let i = 0; i < hobbies.length; i++) {
+              if (hobbies[i].toLowerCase() === search.toLowerCase()) {
+                found = true;
+              }
+            }
 
-              console.log(`Seu nome possui ${name.length} caracteres.`);
+            if (found) {
+              console.log("Hobby encontrado.");
+            } else {
+              console.log("Hobby não encontrado.");
+            }
 
-              ask("Digite um hobby para pesquisar: ", function (search) {
-                let found = false;
-
-                for (let i = 0; i < hobbies.length; i++) {
-                  if (hobbies[i].toLowerCase() === search.toLowerCase()) {
-                    found = true;
-                  }
-                }
-
-                if (found) {
-                  console.log("Hobby encontrado.");
-                } else {
-                  console.log("Hobby não encontrado.");
-                }
-
-                input.close();
-              });
-            });
+            input.close();
           });
         });
       });

@@ -6,7 +6,6 @@ const entrada = readline.createInterface({
     output: process.stdout
 });
 
-// Criando uma lista de números
 const numeros = [10, 20, 30, 40, 50];
 
 entrada.question('Digite um número: ', function(numero) {
@@ -19,7 +18,6 @@ entrada.question('Digite um número: ', function(numero) {
 
         if (numero === numeros[i]) {
 
-            // Se encontrou, muda para true
             encontrado = true;
         }
     }
