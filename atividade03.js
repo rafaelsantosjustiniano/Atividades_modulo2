@@ -11,7 +11,7 @@ const entrada = readline.createInterface({
 
 entrada.question('Digite seu nome: ', function(nome) {
 
-    entrada.question('Digite sua idade:', function(idade) {
+    entrada.question('Digite sua idade:', function(idade{
 
         entrada.question('Você possui CNH?', function(resposta){
         
