@@ -1,4 +1,4 @@
-ÿş
+
 const readline = require('readline');
 
 const entrada = readline.createInterface({
